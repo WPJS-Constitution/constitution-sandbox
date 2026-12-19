@@ -1,4 +1,5 @@
 # T02-C04 — Types of vote
+<!-- clause-key: kdyrh55d -->
 
 Every vote must be identified as either a **Decision** vote or a **Choice** vote.
 

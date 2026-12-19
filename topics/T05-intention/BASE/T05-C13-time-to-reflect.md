@@ -1,4 +1,5 @@
 # T05-C13 — Give junior players time to reflect
+<!-- clause-key: 7b3tm3ex -->
 
 **Status:** Proposed
 

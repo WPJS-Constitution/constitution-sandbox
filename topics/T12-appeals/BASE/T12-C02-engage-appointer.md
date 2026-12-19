@@ -1,4 +1,5 @@
 # T12-C02 — Engaging the Appointer
+<!-- clause-key: bgksacr5 -->
 
 **Status:** Proposed
 

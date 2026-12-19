@@ -1,4 +1,5 @@
 # T13-C31 — Voluntary resignation
+<!-- clause-key: bp9me78t -->
 
 **Status:** Proposed
 

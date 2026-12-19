@@ -1,4 +1,5 @@
 # T10-C03 — Opportunity to explain each party’s view
+<!-- clause-key: xudv8quc -->
 
 **Status:** Proposed
 

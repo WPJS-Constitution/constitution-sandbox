@@ -1,4 +1,5 @@
 # T18-C10 — Informed participation
+<!-- clause-key: kh4dygkp -->
 
 **Status:** Proposed
 

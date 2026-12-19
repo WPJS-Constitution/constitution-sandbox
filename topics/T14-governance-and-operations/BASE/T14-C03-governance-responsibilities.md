@@ -1,4 +1,5 @@
 # T14-C03 — Governance responsibilities
+<!-- clause-key: hdya4nga -->
 
 **Status:** Proposed
 

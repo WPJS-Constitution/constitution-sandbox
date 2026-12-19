@@ -1,4 +1,5 @@
 # T11-C14 — Give a written ruling with reasons
+<!-- clause-key: 4hysjtrs -->
 
 **Status:** Proposed
 

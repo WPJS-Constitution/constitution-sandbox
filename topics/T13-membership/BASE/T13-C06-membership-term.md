@@ -1,4 +1,5 @@
 # T13-C06 — Membership term
+<!-- clause-key: sgfzjf8k -->
 
 **Status:** Proposed
 

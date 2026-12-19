@@ -1,4 +1,5 @@
 # T00-C01 — Preamble
+<!-- clause-key: x7fxjk26 -->
 
 **Status:** Proposed
 

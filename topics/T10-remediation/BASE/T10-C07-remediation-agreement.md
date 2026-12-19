@@ -1,4 +1,5 @@
 # T10-C07 — What an agreement must record
+<!-- clause-key: jef2sjua -->
 
 **Status:** Proposed
 

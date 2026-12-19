@@ -1,4 +1,5 @@
 # T13-C12 — Evidence of a mandate
+<!-- clause-key: s2q4g8nb -->
 
 **Status:** Proposed
 

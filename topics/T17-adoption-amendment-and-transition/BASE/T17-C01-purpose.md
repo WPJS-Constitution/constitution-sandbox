@@ -1,4 +1,5 @@
 # T17-C01 — Purpose of Adoption, Amendment and Transition
+<!-- clause-key: 3kfzy65e -->
 
 **Status:** Proposed
 

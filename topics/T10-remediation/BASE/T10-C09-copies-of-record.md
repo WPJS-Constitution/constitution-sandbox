@@ -1,4 +1,5 @@
 # T10-C09 — Giving each party a written record
+<!-- clause-key: tk2w64yw -->
 
 **Status:** Proposed
 

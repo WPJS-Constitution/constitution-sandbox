@@ -1,4 +1,5 @@
 # T01-C05 — A new foundation
+<!-- clause-key: bqaghbs4 -->
 
 **Topic version:** BASE  
 **Status:** Proposed

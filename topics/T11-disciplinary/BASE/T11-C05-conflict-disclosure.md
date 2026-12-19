@@ -1,4 +1,5 @@
 # T11-C05 — Panel members disclose conflicts
+<!-- clause-key: kqaab6mq -->
 
 **Status:** Proposed
 

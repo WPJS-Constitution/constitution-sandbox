@@ -1,4 +1,5 @@
 # T14-C07 — Composition and collective decisions
+<!-- clause-key: prh3bg5y -->
 
 **Status:** Proposed
 

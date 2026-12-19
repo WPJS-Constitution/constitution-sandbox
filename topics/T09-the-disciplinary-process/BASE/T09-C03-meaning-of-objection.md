@@ -1,4 +1,5 @@
 # T09-C03 — Meaning of Objection
+<!-- clause-key: 34dcd5pr -->
 
 **Status:** Proposed
 

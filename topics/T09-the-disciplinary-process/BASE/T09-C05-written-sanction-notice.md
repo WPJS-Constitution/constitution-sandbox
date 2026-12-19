@@ -1,4 +1,5 @@
 # T09-C05 — Written notice of a sanction
+<!-- clause-key: chskpcvu -->
 
 **Status:** Proposed
 

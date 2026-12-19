@@ -1,4 +1,5 @@
 # T13-C02 — Qualification for Membership
+<!-- clause-key: kvexnk79 -->
 
 **Status:** Proposed
 

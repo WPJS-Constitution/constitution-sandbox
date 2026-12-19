@@ -1,4 +1,5 @@
 # T18-C04 — Ownership of assets
+<!-- clause-key: tqfqcj96 -->
 
 **Status:** Proposed
 

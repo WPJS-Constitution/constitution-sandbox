@@ -1,4 +1,5 @@
 # T14-C11 — Member judgement and democratic replacement
+<!-- clause-key: sawgbgce -->
 
 **Status:** Proposed
 

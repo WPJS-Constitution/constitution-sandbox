@@ -1,4 +1,5 @@
 # T13-C11 — Authority to cast a vote
+<!-- clause-key: yuhyx7k8 -->
 
 **Status:** Proposed
 

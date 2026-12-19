@@ -1,4 +1,5 @@
 # T05-C12 — Decisions must consider junior development
+<!-- clause-key: 38hdea37 -->
 
 **Status:** Proposed
 

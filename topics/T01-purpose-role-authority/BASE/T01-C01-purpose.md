@@ -1,4 +1,5 @@
 # T01-C01 — Purpose and community served
+<!-- clause-key: ghmegw3q -->
 
 **Topic version:** BASE  
 **Status:** Proposed

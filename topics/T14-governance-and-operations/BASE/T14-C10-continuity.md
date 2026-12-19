@@ -1,4 +1,5 @@
 # T14-C10 — Continuity when a body cannot participate
+<!-- clause-key: bqbnvurh -->
 
 **Status:** Proposed
 

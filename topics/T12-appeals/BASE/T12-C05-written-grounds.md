@@ -1,4 +1,5 @@
 # T12-C05 — What the person appealing must explain
+<!-- clause-key: ezfpeee2 -->
 
 **Status:** Proposed
 

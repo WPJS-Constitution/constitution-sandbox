@@ -1,4 +1,5 @@
 # T10-C06 — Written Decision of Agree or Disagree
+<!-- clause-key: fkukfaqf -->
 
 **Status:** Proposed
 

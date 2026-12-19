@@ -1,4 +1,5 @@
 # T02-C02 — Voter roll and duty to vote
+<!-- clause-key: ejv4j5yr -->
 
 When a ballot opens, the voter roll is drawn from the current Membership Register and includes Members who have paid the annual Membership fee for the current Membership term under [T13-C26](../../T13-membership/BASE/T13-C26-payment-and-voting-rights.md). The roll remains fixed for the duration of that ballot.
 

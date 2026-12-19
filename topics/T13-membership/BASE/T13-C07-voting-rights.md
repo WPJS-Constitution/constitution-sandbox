@@ -1,4 +1,5 @@
 # T13-C07 — Voting rights
+<!-- clause-key: jbc96pqj -->
 
 **Status:** Proposed
 

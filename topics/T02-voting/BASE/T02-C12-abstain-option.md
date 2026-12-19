@@ -1,4 +1,5 @@
 # T02-C12 — Abstain is always available
+<!-- clause-key: f7r3chh8 -->
 
 **Status:** Proposed
 

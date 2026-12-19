@@ -1,4 +1,5 @@
 # T12-C22 — What follows when a ruling is set aside
+<!-- clause-key: 8fgrpkhe -->
 
 **Status:** Proposed
 

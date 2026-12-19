@@ -1,4 +1,5 @@
 # T18-C01 — Non-profit status
+<!-- clause-key: cp7p7avu -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T01-C02 — Role of the Constitution
+<!-- clause-key: hy28dpsk -->
 
 **Topic version:** BASE  
 **Status:** Proposed

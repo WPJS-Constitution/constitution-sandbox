@@ -1,4 +1,5 @@
 # T12-C06 — Error about authority or the rules
+<!-- clause-key: td32uv7z -->
 
 **Status:** Proposed
 

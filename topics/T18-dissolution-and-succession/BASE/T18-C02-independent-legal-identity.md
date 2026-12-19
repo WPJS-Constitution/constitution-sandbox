@@ -1,4 +1,5 @@
 # T18-C02 — Independent legal identity
+<!-- clause-key: xm5ft6hz -->
 
 **Status:** Proposed
 

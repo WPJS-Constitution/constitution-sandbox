@@ -1,4 +1,5 @@
 # T12-C16 — Closing submissions
+<!-- clause-key: c2uqssys -->
 
 **Status:** Proposed
 

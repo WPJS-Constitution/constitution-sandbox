@@ -1,4 +1,5 @@
 # T14-C01 — Purpose of Governance and Operations
+<!-- clause-key: typksnbs -->
 
 **Status:** Proposed
 
