@@ -1,4 +1,5 @@
 # T13-C33 — Access to information
+<!-- clause-key: s24yum4c -->
 
 **Status:** Proposed
 

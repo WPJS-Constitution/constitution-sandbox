@@ -1,4 +1,5 @@
 # T14-C12 — Financial authority
+<!-- clause-key: 34t8rdmm -->
 
 **Status:** Proposed
 

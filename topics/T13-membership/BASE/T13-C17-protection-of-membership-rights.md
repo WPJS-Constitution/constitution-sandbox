@@ -1,4 +1,5 @@
 # T13-C17 — Protection of Membership rights
+<!-- clause-key: 5ufgr6rr -->
 
 **Status:** Proposed
 

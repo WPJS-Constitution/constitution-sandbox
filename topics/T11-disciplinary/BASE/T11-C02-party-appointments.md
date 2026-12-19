@@ -1,4 +1,5 @@
 # T11-C02 — Each party chooses one panel member
+<!-- clause-key: e6afqa5f -->
 
 **Status:** Proposed
 

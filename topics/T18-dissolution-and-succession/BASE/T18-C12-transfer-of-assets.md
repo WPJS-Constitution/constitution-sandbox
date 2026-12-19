@@ -1,4 +1,5 @@
 # T18-C12 — Transfer of assets
+<!-- clause-key: y3nsmj6v -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T13-C23 — Right to challenge a refusal
+<!-- clause-key: dx3yyd26 -->
 
 **Status:** Proposed
 

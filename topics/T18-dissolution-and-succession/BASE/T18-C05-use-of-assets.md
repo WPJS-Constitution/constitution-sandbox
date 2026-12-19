@@ -1,4 +1,5 @@
 # T18-C05 — Use of assets
+<!-- clause-key: brn29ne7 -->
 
 **Status:** Proposed
 

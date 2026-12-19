@@ -1,4 +1,5 @@
 # T13-C10 — Classification of decisions
+<!-- clause-key: d7mkb999 -->
 
 **Status:** Proposed
 

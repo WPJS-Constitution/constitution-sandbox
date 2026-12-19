@@ -1,4 +1,5 @@
 # T13-C32 — Prohibition on termination
+<!-- clause-key: 2c7tg8gp -->
 
 **Status:** Proposed
 

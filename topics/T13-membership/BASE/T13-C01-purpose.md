@@ -1,4 +1,5 @@
 # T13-C01 — Purpose of Membership
+<!-- clause-key: kw59kqvv -->
 
 **Status:** Proposed
 

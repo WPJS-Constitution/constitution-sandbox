@@ -1,4 +1,5 @@
 # T12-C17 — Agreeing fees in advance
+<!-- clause-key: syc4sw4n -->
 
 **Status:** Proposed
 

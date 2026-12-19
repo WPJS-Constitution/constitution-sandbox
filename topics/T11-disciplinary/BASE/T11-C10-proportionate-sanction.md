@@ -1,4 +1,5 @@
 # T11-C10 — Check whether a sanction is proportionate
+<!-- clause-key: 23mfndqe -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T09-C06 — Support for a junior player
+<!-- clause-key: a2a76uva -->
 
 **Status:** Proposed
 

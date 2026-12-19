@@ -1,4 +1,5 @@
 # T13-C05 — Membership identity
+<!-- clause-key: wb53crkz -->
 
 **Status:** Proposed
 

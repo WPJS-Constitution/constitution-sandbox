@@ -1,4 +1,5 @@
 # T13-C21 — Refusal of Membership
+<!-- clause-key: 4rn6gptu -->
 
 **Status:** Proposed
 
