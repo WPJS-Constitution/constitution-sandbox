@@ -1,0 +1,106 @@
+# Clause key assignment (clause-keys.md: Key assignment and authentication).
+#
+# Security: pull_request_target always runs this file and the scripts from
+# main, never from the pull request. The pull request's files are checked
+# out separately and only read as data. The App token is minted only after
+# the plan is made, and values from the pull request (such as its branch
+# name) reach shell commands through environment variables, never inline.
+name: clause-keys-assign
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+  workflow_dispatch: # the one-off back-fill (PR 2); run from main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clause-keys-assign-${{ github.event.pull_request.number || 'backfill' }}
+  cancel-in-progress: false
+
+jobs:
+  assign:
+    if: github.event_name == 'pull_request_target' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main's scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Check out the files to key, as data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request_target' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.sha }}
+          path: data
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Work out which Clauses need keys
+        id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          args=(plan --repo data --head "$HEAD" --out "$RUNNER_TEMP/plan.json")
+          if [ -n "$BASE" ]; then args+=(--base "$BASE"); fi
+          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys "${args[@]}"
+
+      - name: Get a token for the WPJS Clause Keys App
+        if: steps.plan.outputs.count != '0'
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.CLAUSE_KEYS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CLAUSE_KEYS_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Commit the keys to the pull request
+        if: >-
+          steps.plan.outputs.count != '0' && github.event_name == 'pull_request_target' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys commit
+          --plan "$RUNNER_TEMP/plan.json" --repository "$GITHUB_REPOSITORY"
+          --branch "$BRANCH" --parent "$HEAD"
+
+      - name: Explain what a pull request from a fork needs
+        if: >-
+          steps.plan.outputs.count != '0' && github.event_name == 'pull_request_target' &&
+          github.event.pull_request.head.repo.full_name != github.repository
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          COUNT: ${{ steps.plan.outputs.count }}
+        run: |
+          cat > "$RUNNER_TEMP/comment.md" <<EOF
+          This pull request adds $COUNT Clause(s) that need clause keys. Keys can only be
+          committed to branches in this repository, not to forks. A maintainer will re-open
+          this change from a branch in the repository, where keys are assigned automatically.
+          EOF
+          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys comment \
+            --repository "$GITHUB_REPOSITORY" --number "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          exit 1
+
+      - name: Open the back-fill pull request
+        if: steps.plan.outputs.count != '0' && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: >-
+          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys backfill
+          --plan "$RUNNER_TEMP/plan.json" --repository "$GITHUB_REPOSITORY" --base-sha "$GITHUB_SHA"
