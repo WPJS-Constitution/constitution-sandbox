@@ -26,6 +26,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T02-C11 — Proxy votes](T02-C11-proxies.md)
 - [T02-C12 — Abstain is always available](T02-C12-abstain-option.md)
 - [T02-C13 — How abstentions count](T02-C13-abstention-counting.md)
+- [T02-C14 — Rehearsal clause B](T02-C14-rehearsal-b.md)
 
 ## Design notes (not proposed Constitution Clauses)
 
