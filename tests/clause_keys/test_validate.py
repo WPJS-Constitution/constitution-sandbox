@@ -1,6 +1,6 @@
 """Validation checks (spec: Validation)."""
 
-from conftest import BOT, DASH, checks, key, run_validate
+from conftest import BOT, DASH, Repo, checks, key, run_validate
 
 T01 = "topics/T01-purpose/BASE"
 T02 = "topics/T02-voting/BASE"
@@ -172,6 +172,18 @@ def test_rows_added_by_the_app_accepted(repo):
 def test_rows_added_by_anyone_else_rejected(repo):
     add_clause_with_row(repo, "Someone")
     assert "Issued by automation" in checks(run_validate(repo))
+
+
+def test_creating_the_empty_register_needs_no_app(tmp_path):
+    """The architecture pull request creates the register by hand; it issues no keys."""
+    r = Repo(tmp_path / "bootstrap")
+    r.mri([("T01", "purpose", "BASE")])
+    r.topic("T01", "purpose", [(1, "Purpose", None)])
+    r.commit("Before the architecture")
+    r.branch("pr")
+    r.register([])
+    r.commit("Add clause key architecture", author="Someone")
+    assert "Issued by automation" not in checks(run_validate(r))
 
 
 def edit_register(repo, transform):

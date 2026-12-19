@@ -39,8 +39,21 @@ def changed_paths(repo: str, base: str, head: str) -> list[str]:
 
 
 def register_commits(repo: str, base: str, head: str) -> list[str]:
+    """Commits in base..head that add keys to the register.
+
+    Only issuing keys is reserved for the App; a commit that creates the empty
+    register (the architecture pull request) adds none. Any other change to
+    existing lines is caught by the append-only check.
+    """
     out = git(repo, "rev-list", "--no-merges", f"{base}..{head}", "--", REGISTER_PATH)
-    return [line for line in out.split() if line]
+    issuing = []
+    for sha in (line for line in out.split() if line):
+        after = reg.parse(GitTree(repo, sha).read(REGISTER_PATH)).keys
+        parents = git(repo, "rev-list", "--parents", "-n", "1", sha).split()[1:]
+        before = reg.parse(GitTree(repo, parents[0]).read(REGISTER_PATH)).keys if parents else set()
+        if after - before:
+            issuing.append(sha)
+    return issuing
 
 
 def validate(repo: str, base_ref: str | None, head_ref: str,
