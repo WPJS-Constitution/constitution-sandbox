@@ -42,9 +42,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          python-version: "3.12"
+          node-version: "26"
 
       - name: Work out which Clauses need keys
         id: plan
@@ -54,7 +54,7 @@ jobs:
         run: |
           args=(plan --repo data --head "$HEAD" --out "$RUNNER_TEMP/plan.json")
           if [ -n "$BASE" ]; then args+=(--base "$BASE"); fi
-          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys "${args[@]}"
+          node "$GITHUB_WORKSPACE/trusted/scripts/clause-keys/cli.mjs" "${args[@]}"
 
       - name: Get a token for the WPJS Clause Keys App
         if: steps.plan.outputs.count != '0'
@@ -75,7 +75,7 @@ jobs:
           BRANCH: ${{ github.event.pull_request.head.ref }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: >-
-          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys commit
+          node "$GITHUB_WORKSPACE/trusted/scripts/clause-keys/cli.mjs" commit
           --plan "$RUNNER_TEMP/plan.json" --repository "$GITHUB_REPOSITORY"
           --branch "$BRANCH" --parent "$HEAD"
 
@@ -93,7 +93,7 @@ jobs:
           committed to branches in this repository, not to forks. A maintainer will re-open
           this change from a branch in the repository, where keys are assigned automatically.
           EOF
-          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys comment \
+          node "$GITHUB_WORKSPACE/trusted/scripts/clause-keys/cli.mjs" comment \
             --repository "$GITHUB_REPOSITORY" --number "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"
           exit 1
 
@@ -102,5 +102,5 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
         run: >-
-          PYTHONPATH="$GITHUB_WORKSPACE/trusted/scripts" python -m clause_keys backfill
+          node "$GITHUB_WORKSPACE/trusted/scripts/clause-keys/cli.mjs" backfill
           --plan "$RUNNER_TEMP/plan.json" --repository "$GITHUB_REPOSITORY" --base-sha "$GITHUB_SHA"
