@@ -18,6 +18,7 @@ This Topic makes clear whom the Constitution serves, its formal status, its role
 - [T01-C03 — Policies and implementation](T01-C03-policies.md)
 - [T01-C04 — A new foundation](T01-C04-new-foundation.md)
 - [T01-C05 — Legal status and plain language](T01-C05-legal-status.md)
+- [T01-C06 — Rehearsal clause](T01-C06-rehearsal.md)
 
 ## Design notes (not proposed Constitution Clauses)
 
