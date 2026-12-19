@@ -1,4 +1,5 @@
 # T01-C06 — Rehearsal clause
+<!-- clause-key: mev2xcxg -->
 
 **Topic version:** BASE  
 **Status:** Proposed
