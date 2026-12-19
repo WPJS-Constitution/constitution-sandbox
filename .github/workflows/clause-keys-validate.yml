@@ -39,9 +39,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          python-version: "3.12"
+          node-version: "26"
 
       - name: Validate
         env:
@@ -52,7 +52,7 @@ jobs:
           BOT_LOGIN: ${{ vars.CLAUSE_KEYS_BOT_LOGIN || 'wpjs-clause-keys-bot[bot]' }}
         run: |
           scripts="$GITHUB_WORKSPACE/trusted/scripts"
-          if [ ! -d "$scripts/clause_keys" ]; then
+          if [ ! -f "$scripts/clause-keys/cli.mjs" ]; then
             echo "::notice::main has no validator yet (the first architecture pull request); using this branch's."
             scripts="$GITHUB_WORKSPACE/content/scripts"
           fi
@@ -64,7 +64,7 @@ jobs:
             # Squash and rebase merges rewrite commits, so provenance is checked on pull requests.
             args+=(--verify-commits --repository "$GITHUB_REPOSITORY" --bot-login "$BOT_LOGIN")
           fi
-          PYTHONPATH="$scripts" python -m clause_keys "${args[@]}"
+          node "$scripts/clause-keys/cli.mjs" "${args[@]}"
 
   tests:
     runs-on: ubuntu-latest
@@ -74,16 +74,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          python-version: "3.12"
+          node-version: "26"
 
       - name: Run the clause key tests
         run: |
           git config --global user.name "clause-keys tests"
           git config --global user.email "tests@example.invalid"
-          python -m pip install --quiet "pytest==8.3.4" "pyyaml==6.0.2"
-          python -m pytest -q tests/clause_keys
+          node --test "tests/clause-keys/*.test.mjs"
 
       - name: Lint the workflows
         uses: docker://rhysd/actionlint:1.7.12
