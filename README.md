@@ -1,4 +1,4 @@
-# WPJS Constitution Project
+# WPJS Constitution Project - SANDBOX
 
 This repository holds the versioned Topics and Clauses for developing a new Constitution for junior squash in the Western Cape.
 
